@@ -156,7 +156,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: transparent;
       color: var(--ink-main);
       text-decoration: none;
       font-weight: 600;
@@ -238,11 +237,10 @@
     </div>
 
     <div class="actions">
-      <!-- Replace FILE_ID below with your actual Google Drive file ID -->
       <a
         id="download-link"
         class="btn-primary"
-        href="https://drive.google.com/uc?export=download&id=FILE_ID"
+        href="https://drive.google.com/uc?export=download&id=1FIWLxTPAil6g_F22DttbQgu5uCSu9-W8"
         rel="noopener"
       >
         Download Volume I (PDF)
@@ -258,7 +256,7 @@
     </div>
 
     <p class="status-note" id="status-text">
-      Preparing direct download from Google Drive (<code>FILE_ID</code>). Make sure the Drive file is set to
+      Direct download is linked to Google Drive (<code>1FIWLxTPAil6g_F22DttbQgu5uCSu9-W8</code>). Make sure the Drive file is set to
       <strong>Anyone with the link can view</strong>.
     </p>
 
@@ -276,14 +274,6 @@
       const countEl = document.getElementById("countdown");
       const statusEl = document.getElementById("status-text");
       const url = linkEl.getAttribute("href");
-
-      // Only trigger auto-download once FILE_ID has been replaced
-      if (!url || url.includes("FILE_ID")) {
-        countEl.textContent = "—";
-        statusEl.innerHTML =
-          'Set your real Google Drive <code>FILE_ID</code> inside <code>index.html</code> before publishing.';
-        return;
-      }
 
       let remaining = 2;
       countEl.textContent = String(remaining);
